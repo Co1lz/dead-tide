@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DEAD TIDE — Mega-Tidal Abyssal Survival Action-Adventure</title>
+  <meta name="description" content="Official AAA concept showcase and playable Trench-Runner vertical slice for DEAD TIDE. Descend onto an exposed ocean floor during rogue-moon mega-tides to hunt abyssal leviathans before a skyscraper-tall tsunami crashes back in." />
+  <meta name="theme-color" content="#03080b" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="DEAD TIDE — When The Ocean Pulls Back, Hunt What It Left Behind" />
+  <meta property="og:description" content="Shadow of the Colossus meets Subnautica. Explore the AAA showcase and play the live Two-Phase Mega-Tide & Leviathan Hunting vertical slice." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== STICKY BASTION NAVBAR ==================== -->
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <a href="#bastion" class="brand-lockup" aria-label="DEAD TIDE Home">
+        <img src="icon.svg" alt="" class="brand-icon" />
+        <span class="brand-wordmark">DEAD TIDE</span>
+      </a>
+
+      <div class="tide-pill">
+        <span class="sonar-dot"></span>
+        <span id="navTideStatus">ROGUE MOON NYX // TIDE STATE: THE EBB (-1,140M)</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#bastion">Bastion</a>
+        <a href="#megatide">Mega-Tide Engine</a>
+        <a href="#trenches">Trenches</a>
+        <a href="#captures">Sonar Captures</a>
+        <a href="#editions">Editions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="globalMuteBtn" class="btn-slate" aria-label="Toggle Audio">SFX: ON</button>
+        <button type="button" id="navPlayBtn" class="btn-drop" style="padding: 0.55rem 1.15rem; font-size: 0.92rem;">Play Vertical Slice</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="bastion" class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow siren">
+            <span class="sonar-dot"></span>
+            AAA Mega-Tidal Survival Action-Adventure // Solo &amp; 4P Co-op
+          </span>
+          <h1 class="hero-title">DEAD TIDE</h1>
+          <p class="hero-tagline">When The Ocean Pulls Back, Hunt What It Left Behind.</p>
+          <p class="hero-desc">
+            A captured rogue moon in erratic low orbit drains Earth’s oceans by miles for hours at a time. Drop from vertical cliffside bastions onto the fog-choked seabed in an armored exo-rig, harpoon stranded abyssal leviathans, and salvage drowned megacities—before the Flood Siren wails and a 1,000-foot tsunami crashes back in.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="heroPlayBtn" class="btn-drop">
+              <span>▶ Drop Into Playable Vertical Slice</span>
+            </button>
+            <button type="button" id="heroBriefingBtn" class="btn-sonar">
+              <span>◉ Watch Flood-Siren Briefing</span>
+            </button>
+          </div>
+
+          <div class="platform-strip">
+            <span class="platform-tag">PC // STEAM</span>
+            <span class="platform-tag">PLAYSTATION 5</span>
+            <span class="platform-tag">XBOX SERIES X|S</span>
+            <span class="platform-tag live">● BROWSER SLICE LIVE</span>
+          </div>
+        </div>
+
+        <!-- Bastion-04 Lunar & Bathymetric Telemetry Card -->
+        <aside class="bastion-card" aria-label="Bastion-04 Tidal Telemetry">
+          <div class="bastion-header">
+            <span>BASTION-04 // CLIFFSIDE SONAR</span>
+            <span>LUNAR SYZYGY LOCK</span>
+          </div>
+
+          <div class="bastion-grid">
+            <div class="bastion-cell">
+              <div class="bastion-label">Exposed Seabed</div>
+              <div class="bastion-val biolume" id="heroTideDepth">-1,142 m</div>
+            </div>
+            <div class="bastion-cell">
+              <div class="bastion-label">Lunar Pull Vector</div>
+              <div class="bastion-val violet" id="heroMoonPull">3.84 × LUNAR</div>
+            </div>
+            <div class="bastion-cell">
+              <div class="bastion-label">Next Tsunami Wall</div>
+              <div class="bastion-val amber" id="heroWaveEta">EBB WINDOW OPEN</div>
+            </div>
+            <div class="bastion-cell">
+              <div class="bastion-label">Bastion Bio-Salvage</div>
+              <div class="bastion-val biolume" id="siteCareerSalvage">◈ 0</div>
+            </div>
+          </div>
+
+          <div class="bastion-footer">
+            <span>3 Abyssal Trench Zones Drained</span>
+            <a href="#trenches" style="color: var(--biolume-core); font-family: var(--font-mono); font-size: 0.77rem;">SELECT TRENCH →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PILLARS & MEGA-TIDE FLUID SANDBOX ==================== -->
+    <section id="megatide" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Core Gameplay Pillars</span>
+          <h2 class="section-title">Shadow Of The Colossus Meets Subnautica</h2>
+          <p class="section-lead">
+            Every expedition map is two radically different ecosystems—first a wet, fog-shrouded graveyard of skyscrapers and mud, then a pitch-black bioluminescent deep ocean when the tidal wall hits.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01 // TWO WORLDS IN ONE MAP</div>
+            <h3>The Ebb &amp; The Flood</h3>
+            <p>
+              March heavy exo-rigs across drained kelp canyons during Low Tide. When the Tsunami Wall hits on the horizon, fire ground-anchors, seal inside sunken bunkers, or transition seamlessly to deep-sea hydro-jet stealth.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">02 // HARPOON &amp; ACOUSTIC HUNTING</div>
+            <h3>Tether Colossal Megafauna</h3>
+            <p>
+              Impale thrashing abyssal leviathans with high-tension winch harpoons to reel onto their armored backs, or fire pulsing sonar decoys to lure sound-hunting predators away in murky floodwaters.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">03 // BASTION PROGRESSION</div>
+            <h3>Upgrade The Cliffside Ark</h3>
+            <p>
+              Haul pre-collapse reactors and leviathan bio-hearts up the cliff lifts to power Bastion-04 and forge high-pressure exo-frames built for deeper trenches that only drain during rare lunar alignments.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Lunar Mega-Tide & Submersion Sandbox -->
+        <div class="tide-lab">
+          <div class="lab-top">
+            <div>
+              <h3>Interactive Lunar Mega-Tide &amp; Submersion Sandbox</h3>
+              <p style="color: var(--text-mist); font-size: 0.9rem;">
+                Drag the rogue-moon tidal phase or sound the Flood Siren to watch a drowned city canyon flood into a bioluminescent ocean.
+              </p>
+            </div>
+            <div class="lab-chips">
+              <span class="lab-chip">WATER COLUMN: <strong id="labDepthVal" style="color: var(--biolume-core);">0 M (DRAINED)</strong></span>
+              <span class="lab-chip">SURGE: <strong id="labCurrentVal">2 KNOTS</strong></span>
+              <span class="lab-chip" id="labStateBadge" style="color: var(--biolume-core);">PHASE: THE EBB</span>
+            </div>
+          </div>
+
+          <div class="lab-canvas-wrap">
+            <canvas id="tideLabCanvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="slider-group">
+              <label for="tideSlider">
+                <span>LUNAR TIDAL ALIGNMENT</span>
+                <span>0% (THE EBB) → 50% (TSUNAMI WALL) → 100% (THE FLOOD)</span>
+              </label>
+              <input type="range" id="tideSlider" min="0" max="100" value="12" step="1" />
+            </div>
+
+            <div class="lab-btns">
+              <button type="button" class="btn-slate" data-tide-preset="10">The Ebb</button>
+              <button type="button" class="btn-slate" data-tide-preset="52">Tsunami Wall</button>
+              <button type="button" class="btn-slate" data-tide-preset="95">Full Flood</button>
+              <button type="button" id="labSirenBtn" class="btn-sonar" style="padding: 0.52rem 0.95rem; font-size: 0.85rem;">
+                🚨 Simulate Tsunami
+              </button>
+              <button type="button" id="labPingBtn" class="btn-slate" style="border-color: var(--border-biolume); color: var(--biolume-core);">
+                🔊 Ping Sonar Lure
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABYSSAL TRENCHES DOSSIER ==================== -->
+    <section id="trenches" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow siren">Bathymetric Dossier // Direct Drop</span>
+          <h2 class="section-title">Select Your Drained Trench Zone</h2>
+          <p class="section-lead">
+            Inspect sonar bathymetry, apex leviathan signatures, and subsea bunker locations—then drop your Exo-Rig straight into that trench in the playable vertical slice.
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <div class="trench-tabs" role="tablist" aria-label="Abyssal Trench Zones">
+            <button type="button" class="trench-tab active" data-trench="0" role="tab" aria-selected="true">
+              <div class="trench-tab-meta">
+                <span>ZONE 01 // -640M</span>
+                <span>◈ 4,500 YIELD</span>
+              </div>
+              <h4>Drowned Shibuya Overpass</h4>
+              <p>Barnacle-choked highway viaducts, two subsea bunkers, and a territorial Chitin Maw-Crawler stalking the mud.</p>
+            </button>
+
+            <button type="button" class="trench-tab" data-trench="1" role="tab" aria-selected="false">
+              <div class="trench-tab-meta">
+                <span>ZONE 02 // -1,380M</span>
+                <span>◈ 8,600 YIELD</span>
+              </div>
+              <h4>Mariana Kelp Basilica</h4>
+              <p>Towering sunken cathedral pillars and rapid flood surges hunted by a bioluminescent Volt-Siren Leviathan.</p>
+            </button>
+
+            <button type="button" class="trench-tab" data-trench="2" role="tab" aria-selected="false">
+              <div class="trench-tab-meta">
+                <span>ZONE 03 // -2,950M</span>
+                <span>◈ 14,200 YIELD</span>
+              </div>
+              <h4>Hadal Rift Reactor-Vault</h4>
+              <p>Rare syzygy drain exposing boiling brine vents, three pre-collapse reactors, and the Sovereign Kraken-Wyrm.</p>
+            </button>
+          </div>
+
+          <div class="sonar-panel">
+            <div class="sonar-canvas-box">
+              <canvas id="sonarMapCanvas"></canvas>
+            </div>
+
+            <div>
+              <h3 id="trenchTitle" style="font-family: var(--font-display); font-size: 1.8rem; text-transform: uppercase;">ZONE 01 // DROWNED SHIBUYA OVERPASS</h3>
+              <p id="trenchLore" style="color: var(--text-mist); font-size: 0.96rem; margin-top: 0.3rem;">
+                Collapsed coastal expressways draped in giant kelp. Harvest two Pre-Collapse Reactor Cores, survive the Tsunami Wall by sealing inside a Subsea Bunker or firing your Winch-Harpoon into concrete overpass piers, and slay the Chitin Maw-Crawler for its Bio-Heart before riding the Cliffside Lift home.
+              </p>
+            </div>
+
+            <div class="trench-specs">
+              <div class="spec-tile">
+                <span>SEABED DEPTH</span>
+                <strong id="trenchDepth" style="color: var(--biolume-core);">-640 METERS</strong>
+              </div>
+              <div class="spec-tile">
+                <span>APEX LEVIATHAN</span>
+                <strong id="trenchApex" style="color: #c084fc;">MAW-CRAWLER</strong>
+              </div>
+              <div class="spec-tile">
+                <span>TIDAL CYCLE</span>
+                <strong id="trenchCycle" style="color: #fbbf24;">38S EBB / 18S FLOOD</strong>
+              </div>
+              <div class="spec-tile">
+                <span>SALVAGE YIELD</span>
+                <strong id="trenchYield">2 REACTORS + HEART</strong>
+              </div>
+            </div>
+
+            <div class="sonar-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-slate);">
+                KEYBOARD + MOUSE &amp; MOBILE TOUCH CONTROLS READY
+              </span>
+              <button type="button" id="deployTrenchBtn" class="btn-drop">
+                Drop Into Shibuya Overpass →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SONAR ENGINE DIORAMAS ==================== -->
+    <section id="captures" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Real-Time Pelagic Engine Dioramas</span>
+          <h2 class="section-title">Visions From The Drained Abyss</h2>
+          <p class="section-lead">
+            Live procedural scenes showcasing DEAD TIDE’s rogue-moon scale, tsunami fluid walls, and bioluminescent deep-sea terror. Click any capture to inspect full-screen.
+          </p>
+        </div>
+
+        <div class="captures-grid">
+          <article class="capture-card" data-diorama="0" tabindex="0" role="button" aria-label="Expand The Thousand-Foot Wall scene">
+            <div class="capture-frame">
+              <canvas id="diorama0"></canvas>
+              <span class="capture-tag">SONAR-01 // TSUNAMI HORIZON</span>
+            </div>
+            <div class="capture-body">
+              <h3>The Thousand-Foot Wall</h3>
+              <p>A Trench-Runner fires twin seabed winch-anchors into cracked asphalt as the returning ocean eclipses the fractured rogue moon.</p>
+            </div>
+          </article>
+
+          <article class="capture-card" data-diorama="1" tabindex="0" role="button" aria-label="Expand Subsea Bunker Blackout scene">
+            <div class="capture-frame">
+              <canvas id="diorama1"></canvas>
+              <span class="capture-tag">SONAR-02 // BUNKER STEALTH</span>
+            </div>
+            <div class="capture-body">
+              <h3>Subsea Bunker Blackout</h3>
+              <p>Powering down inside a flooded subway dome while a 90-meter bioluminescent Volt-Siren glides inches past the reinforced glass.</p>
+            </div>
+          </article>
+
+          <article class="capture-card" data-diorama="2" tabindex="0" role="button" aria-label="Expand Harpooning the Kraken-Wyrm scene">
+            <div class="capture-frame">
+              <canvas id="diorama2"></canvas>
+              <span class="capture-tag">SONAR-03 // HADAL BRINE VENTS</span>
+            </div>
+            <div class="capture-body">
+              <h3>Harpooning The Colossus</h3>
+              <p>Reeling up high-tension steel cables onto an armored leviathan thrashing across boiling hydrothermal vents during a syzygy ebb.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDITIONS SHOWCASE ==================== -->
+    <section id="editions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow siren">AAA Concept Editions</span>
+          <h2 class="section-title">Prepare Your Exo-Rig</h2>
+          <p class="section-lead">
+            Explore the flagship release tiers for DEAD TIDE—or drop off the Bastion lift right now in the playable browser vertical slice.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <article class="edition-card">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--biolume-core);">TIER 01</div>
+              <h3 class="edition-name">Standard Edition</h3>
+              <div class="edition-price">$69.99</div>
+              <ul class="edition-list">
+                <li>Full Solo &amp; 4-Player Co-op Campaign across 6 Drained Ocean Basins</li>
+                <li>Dynamic Rogue-Moon Lunar Calendar &amp; Bastion City Builder</li>
+                <li>"Bastion-04 Vanguard" Hazard-Amber Exo-Rig Plating</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-sonar wishlist-btn" data-edition="Standard Edition">
+              Wishlist Concept
+            </button>
+          </article>
+
+          <article class="edition-card featured">
+            <span class="edition-badge">DEEP-DIVE PICK</span>
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--biolume-core);">TIER 02</div>
+              <h3 class="edition-name">Trench-Runner Deluxe</h3>
+              <div class="edition-price">$89.99</div>
+              <ul class="edition-list">
+                <li>Everything in Standard Edition</li>
+                <li>2 Abyssal Expansions: <em>"Atlantic Ridge Graveyard"</em> &amp; <em>"Nyx Impact Crater"</em></li>
+                <li>Bioluminescent Chitin Exo-Frame &amp; Twin-Spool Harpoon Winch</li>
+                <li>Digital Bathymetric Field Guide &amp; Hydrophone Synth Soundtrack</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-drop wishlist-btn" data-edition="Trench-Runner Deluxe Edition">
+              Reserve Deluxe Concept
+            </button>
+          </article>
+
+          <article class="edition-card">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--biolume-core);">TIER 03</div>
+              <h3 class="edition-name">Leviathan Collector</h3>
+              <div class="edition-price">$209.99</div>
+              <ul class="edition-list">
+                <li>Everything in Trench-Runner Deluxe Edition</li>
+                <li>11-inch UV-Reactive Exo-Rig vs. Maw-Crawler Diorama Statue</li>
+                <li>Die-Cast Brass Bastion Flood-Siren Keychain &amp; Cloth Trench Chart</li>
+                <li>Illuminated Acrylic Leviathan Bio-Core Desk Lamp</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-sonar wishlist-btn" data-edition="Leviathan Collector's Edition">
+              Reserve Collector Concept
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--biolume-core); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.14em;">DEAD TIDE // BASTION-04 EXPEDITIONARY CORPS</strong>
+        <p>Original AAA Game Concept Showcase &amp; Playable Mega-Tidal Browser Vertical Slice.</p>
+      </div>
+      <div style="display: flex; gap: 0.85rem; align-items: center;">
+        <a href="#bastion" class="btn-slate">↑ Top</a>
+        <button type="button" id="footerPlayBtn" class="btn-drop" style="padding: 0.52rem 1.1rem; font-size: 0.9rem;">Play Vertical Slice</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOOD-SIREN BRIEFING MODAL ==================== -->
+  <div id="briefingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Flood-Siren Tactical Briefing">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span>BASTION-04 BRIEFING // THE CAPTURE OF ROGUE MOON NYX</span>
+        <button type="button" id="closeBriefingBtn" class="btn-slate" style="padding: 0.24rem 0.65rem;">✕ CLOSE</button>
+      </div>
+      <div class="cinema-stage">
+        <canvas id="briefingCanvas"></canvas>
+        <div class="subtitle-bar" id="briefingSubtitle">Acquiring cliffside sonar feed...</div>
+      </div>
+      <div class="modal-footer">
+        <span id="briefingTimecode" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-slate);">00:00 / 00:24</span>
+        <div style="display: flex; gap: 0.65rem;">
+          <button type="button" id="replayBriefingBtn" class="btn-slate">↻ Replay</button>
+          <button type="button" id="briefingLaunchBtn" class="btn-drop" style="padding: 0.52rem 1.15rem; font-size: 0.9rem;">▶ Drop Into Trench</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DIORAMA LIGHTBOX MODAL ==================== -->
+  <div id="lightboxModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Sonar Capture Viewer">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span id="lightboxTitle">SONAR-01</span>
+        <button type="button" id="closeLightboxBtn" class="btn-slate" style="padding: 0.24rem 0.65rem;">✕ CLOSE</button>
+      </div>
+      <div class="cinema-stage">
+        <canvas id="lightboxCanvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <p id="lightboxDesc" style="color: var(--text-mist); font-size: 0.94rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBanner" class="site-toast" hidden role="status" aria-live="polite"></div>
+
+  <!-- ==================== FULL-SCREEN PLAYABLE VERTICAL SLICE ==================== -->
+  <div id="gameOverlay" class="game-overlay" hidden role="application" aria-label="DEAD TIDE Playable Trench-Runner Vertical Slice">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="exo-hud">
+      <div class="hud-top-bar">
+        <div class="hud-box hud-left-rig">
+          <div class="hud-zone-tag" id="hudZoneName">DROWNED SHIBUYA OVERPASS</div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.71rem; margin-bottom:3px;">
+            <span>EXO-RIG HULL PRESSURE</span>
+            <strong id="hudHpText">100%</strong>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill" id="hudHpBar"></div>
+          </div>
+          <div class="rig-systems-row">
+            <span class="rig-pill" id="hudAnchorStatus">HARPOON: READY</span>
+            <span class="rig-pill active-biolume" id="hudDecoyStatus">SONAR LURE: READY</span>
+          </div>
+        </div>
+
+        <div class="hud-box hud-center-tide">
+          <div class="tide-phase-row">
+            <span class="tide-phase-name" id="hudTidePhase">THE EBB // EXPOSED SEABED</span>
+            <span class="tide-timer" id="hudTideTimer">32.0S</span>
+          </div>
+          <div class="tide-bar-track">
+            <div class="tide-bar-fill" id="hudTideBar"></div>
+          </div>
+          <div class="tide-sub" id="hudTideHint">HARVEST REACTORS BEFORE FLOOD SIREN SOUNDS</div>
+        </div>
+
+        <div class="hud-box hud-right-salvage">
+          <div class="hud-btn-row">
+            <button type="button" id="gameMuteBtn" class="hud-mini-btn">SFX: ON</button>
+            <button type="button" id="gameRestartBtn" class="hud-mini-btn">↻ RETRY</button>
+            <button type="button" id="gameExitBtn" class="hud-mini-btn">✕ EXIT</button>
+          </div>
+          <div class="salvage-readout">
+            <div class="salvage-tonnage" id="hudSalvageVal">◈ 0</div>
+            <div id="hudReactorsVal" style="color: var(--text-mist);">REACTORS: 0 / 2</div>
+            <div id="hudObjective" style="color: var(--biolume-core);">OBJ: SALVAGE REACTOR CORES</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-area">
+        <div id="hudToast" class="hud-event-banner" hidden>🚨 FLOOD SIREN — ANCHOR HARPOON OR ENTER BUNKER!</div>
+        <div id="hudPrompt" class="hud-prompt" hidden>[F] EXTRACT PRE-COLLAPSE REACTOR CORE</div>
+
+        <div class="controls-help-bar">
+          <strong>WASD</strong> Exo-Rig / Hydro-Jets &nbsp;•&nbsp;
+          <strong>LMB</strong> Pressure-Lance &nbsp;•&nbsp;
+          <strong>RMB / Q</strong> Winch-Harpoon (Anchor vs Tsunami / Tether Leviathan!) &nbsp;•&nbsp;
+          <strong>E</strong> Acoustic Sonar Decoy &nbsp;•&nbsp;
+          <strong>F</strong> Salvage / Cliff Lift
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div class="touch-controls" id="touchControls">
+          <div class="touch-stick-zone" id="touchMoveZone">
+            <div class="touch-stick-knob" id="touchMoveKnob"></div>
+          </div>
+          <div class="touch-action-cluster">
+            <button type="button" class="touch-btn fire" id="touchFireBtn">LANCE</button>
+            <button type="button" class="touch-btn" id="touchHarpoonBtn">HARPOON</button>
+            <button type="button" class="touch-btn" id="touchDecoyBtn">SONAR LURE</button>
+            <button type="button" class="touch-btn" id="touchUseBtn">SALVAGE / LIFT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expedition Complete / Failed Debrief -->
+    <div id="gameDebrief" class="debrief-modal" hidden>
+      <div class="debrief-card">
+        <span class="eyebrow siren" id="debriefBadge">CLIFFSIDE LIFT ASCENDED</span>
+        <h2 id="debriefTitle">SALVAGE BANKED</h2>
+        <p id="debriefSummary" style="color: var(--text-mist); font-size: 0.96rem;"></p>
+
+        <div class="debrief-stats">
+          <div class="debrief-stat">
+            <span>BIO-SALVAGE HAUL</span>
+            <strong id="debriefSalvage" style="color: #fbbf24;">◈ 0</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>APEX LEVIATHAN</span>
+            <strong id="debriefLeviathan" style="color: #c084fc;">EVADED</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>REACTORS RECOVERED</span>
+            <strong id="debriefReactors" style="color: var(--biolume-core);">0 / 2</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>TSUNAMIS SURVIVED</span>
+            <strong id="debriefTsunamis">0</strong>
+          </div>
+        </div>
+
+        <div class="debrief-actions">
+          <button type="button" id="debriefNextBtn" class="btn-drop">Next Trench →</button>
+          <button type="button" id="debriefRetryBtn" class="btn-sonar">↻ Drop Again</button>
+          <button type="button" id="debriefExitBtn" class="btn-slate">Return to Bastion</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="site.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

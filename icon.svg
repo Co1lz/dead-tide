@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="abyss" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#0d252e"/>
+      <stop offset="100%" stop-color="#03080b"/>
+    </radialGradient>
+    <linearGradient id="biolume" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14f1c6"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#abyss)" stroke="#134e4a" stroke-width="2"/>
+  <!-- Fractured Rogue Moon -->
+  <circle cx="64" cy="36" r="18" fill="#cbd5e1" opacity="0.16"/>
+  <path d="M52 24 A 18 18 0 1 0 78 47 A 14 14 0 1 1 52 24 Z" fill="url(#amber)"/>
+  <circle cx="77" cy="29" r="3" fill="#fbbf24"/>
+  <!-- Tidal Pull Wave Arcs -->
+  <path d="M16 92 Q 42 74, 64 90 T 112 86" stroke="url(#biolume)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M16 104 Q 44 90, 68 102 T 112 100" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Heavy Winch Harpoon Head -->
+  <path d="M64 46 V108 M64 46 L48 66 M64 46 L80 66" stroke="#ecfeff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
